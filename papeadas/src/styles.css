@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Palatino, "Palatino Linotype", serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --color-bg: #07090c;
+  --color-surface: #14181f;
+  --color-fg: #efe6d6;
+  --color-muted: #a39888;
+  --color-ember: #e39a45;
+  --color-blood: #9d2c2c;
+  --color-border: #2c333b;
+  --color-night: #12383c;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+}
+
+.game-root {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 42%, #000 100%);
+  opacity: 0.72;
+}
+
+.game-root[data-threat="1"] .vignette {
+  box-shadow: inset 0 0 90px rgb(120 16 16 / 0.55);
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-root * {
+    transition: none !important;
+  }
+}
